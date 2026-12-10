@@ -35,10 +35,12 @@ by the reader, the state ensemble metadata and state-specific 1-RDM fields. Labe
 input, basis and native density digests to the WFX and `qtaim.result.v1` JSON/HDF5 record. Record producer/version,
 units, density convention, orbital order, symmetry and any converter version.
 
-Follow [QTAIM `CONVENTIONS.md`, section 4.4, “QTAIM-WFX-3.0 Extended Tags”](https://github.com/ecbrown/QTAIM/blob/main/CONVENTIONS.md#44-qtaim-wfx-30-extended-tags)
-and its reader-coverage caveat in `HOST_SYNC_SPEC.md`. The extension text includes schema proposals, so only claim
-tags and observables that the tested QTAIM reader actually accepts. The ordinary WFX orbital representation can
-carry the scalar density while a digest-bound result record retains richer solver provenance.
+Follow section 4.4 of the [QTAIM conventions](https://github.com/ecbrown/QTAIM/blob/qtaim/CONVENTIONS.md).
+Use tags and observables supported by the tested reader. The WFX orbitals carry the scalar density and
+a digest-bound result record carries richer solver provenance. The
+[common integration roadmap](https://github.com/ecbrown/QTAIM/blob/qtaim/QC_INTEGRATION_ROADMAP.md)
+also describes the direct C17 link. Pass the same selected state to the direct call and check both routes
+against the native density probes.
 
 Before critical-point search or basin integration, compare two independent point-density evaluations on identical
 Cartesian grid points:
